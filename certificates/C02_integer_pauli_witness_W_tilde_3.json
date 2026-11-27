@@ -1,0 +1,13 @@
+{
+  "mode": "FLAG_AND_DYADIC_WITNESS",
+  "name": "C02_integer_pauli_witness_W_tilde_3",
+  "payload": {
+    "coeff_I": 5,
+    "coeff_ZX": 1,
+    "coeff_flag_abs": 3,
+    "n": 3,
+    "nonzero_pauli_count": 36,
+    "scale_factor": 32
+  },
+  "sha256": "26684a7856281ca6566f06ec5c9db0e409ef9b1144325d9d146f6b69861b3a4d"
+}

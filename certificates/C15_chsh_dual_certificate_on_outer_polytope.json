@@ -1,0 +1,21 @@
+{
+  "mode": "OUTER_POLYTOPE_AND_CEILINGS",
+  "name": "C15_chsh_dual_certificate_on_outer_polytope",
+  "payload": {
+    "saturated_by_bell_stabilizer_Psi_plus": true,
+    "stabilizer_bound_squared": 4,
+    "triple_1": [
+      "XX",
+      "XZ",
+      "IY"
+    ],
+    "triple_2": [
+      "ZX",
+      "ZZ",
+      "IY"
+    ],
+    "tsirelson_bound_squared": 8,
+    "upper_bound_on_O_n": 2
+  },
+  "sha256": "1dbe093d348fdd292a0f71c0ab7b9f9532e1c5fd0515840dd0a3015b44b1f20a"
+}

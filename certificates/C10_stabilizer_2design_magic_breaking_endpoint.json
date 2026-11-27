@@ -1,0 +1,46 @@
+{
+  "mode": "DEPOLARIZING_AND_PARSEVAL",
+  "name": "C10_stabilizer_2design_magic_breaking_endpoint",
+  "payload": {
+    "n1_bloch_covariance_exact_1_over_3": true,
+    "rows": [
+      {
+        "d": 2,
+        "matches_ppt_upper": true,
+        "n": 1,
+        "two_design_pauli_shrink": "1/3"
+      },
+      {
+        "d": 4,
+        "matches_ppt_upper": true,
+        "n": 2,
+        "two_design_pauli_shrink": "1/5"
+      },
+      {
+        "d": 8,
+        "matches_ppt_upper": true,
+        "n": 3,
+        "two_design_pauli_shrink": "1/9"
+      },
+      {
+        "d": 16,
+        "matches_ppt_upper": true,
+        "n": 4,
+        "two_design_pauli_shrink": "1/17"
+      },
+      {
+        "d": 32,
+        "matches_ppt_upper": true,
+        "n": 5,
+        "two_design_pauli_shrink": "1/33"
+      },
+      {
+        "d": 64,
+        "matches_ppt_upper": true,
+        "n": 6,
+        "two_design_pauli_shrink": "1/65"
+      }
+    ]
+  },
+  "sha256": "565f029b793037a4b987293a735508db3c508ca684412792d008771f22d3ddd9"
+}

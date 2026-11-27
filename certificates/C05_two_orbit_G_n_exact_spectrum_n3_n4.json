@@ -1,0 +1,25 @@
+{
+  "mode": "EVEN_N_BOUND_MAGIC",
+  "name": "C05_two_orbit_G_n_exact_spectrum_n3_n4",
+  "payload": {
+    "rows": [
+      {
+        "T_compose_G_equals_G": true,
+        "lam_P_minus": "1/4",
+        "lam_P_plus": "1/2",
+        "n": 3,
+        "size_P_minus": 16,
+        "size_P_plus": 6
+      },
+      {
+        "T_compose_G_equals_G": true,
+        "lam_P_minus": "1/8",
+        "lam_P_plus": "1/6",
+        "n": 4,
+        "size_P_minus": 64,
+        "size_P_plus": 42
+      }
+    ]
+  },
+  "sha256": "f1857ddd4503e0d4acd7d5aed711bf0046f74b16ff41777c2026ff21f881fdc5"
+}

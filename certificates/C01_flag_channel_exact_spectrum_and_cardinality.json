@@ -1,0 +1,33 @@
+{
+  "mode": "FLAG_AND_DYADIC_WITNESS",
+  "name": "C01_flag_channel_exact_spectrum_and_cardinality",
+  "payload": {
+    "rows": [
+      {
+        "T_compose_F_equals_F": true,
+        "exact_gap": 1,
+        "flag_count": 3,
+        "flag_eigenvalue": "1",
+        "n": 2,
+        "paper_p8_typo_formula": 2
+      },
+      {
+        "T_compose_F_equals_F": true,
+        "exact_gap": 9,
+        "flag_count": 21,
+        "flag_eigenvalue": "1/3",
+        "n": 3,
+        "paper_p8_typo_formula": 12
+      },
+      {
+        "T_compose_F_equals_F": true,
+        "exact_gap": 49,
+        "flag_count": 105,
+        "flag_eigenvalue": "1/7",
+        "n": 4,
+        "paper_p8_typo_formula": 56
+      }
+    ]
+  },
+  "sha256": "f6bee13933f56f2d489151d6446612b48f0460c898dfad5970b8446a9ff8448e"
+}

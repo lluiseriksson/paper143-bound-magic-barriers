@@ -1,0 +1,65 @@
+{
+  "mode": "EVEN_N_BOUND_MAGIC",
+  "name": "C07_even_n_analytic_family_n4_to_n16",
+  "payload": {
+    "rows": [
+      {
+        "lam_minus": "1/8",
+        "lam_plus": "1/6",
+        "n": 4,
+        "orbit_P_minus": 64,
+        "orbit_P_plus": 42,
+        "overlap_sq": "1/8"
+      },
+      {
+        "lam_minus": "1/32",
+        "lam_plus": "1/30",
+        "n": 6,
+        "orbit_P_minus": 1024,
+        "orbit_P_plus": 930,
+        "overlap_sq": "1/32"
+      },
+      {
+        "lam_minus": "1/128",
+        "lam_plus": "1/126",
+        "n": 8,
+        "orbit_P_minus": 16384,
+        "orbit_P_plus": 16002,
+        "overlap_sq": "1/128"
+      },
+      {
+        "lam_minus": "1/512",
+        "lam_plus": "1/510",
+        "n": 10,
+        "orbit_P_minus": 262144,
+        "orbit_P_plus": 260610,
+        "overlap_sq": "1/512"
+      },
+      {
+        "lam_minus": "1/2048",
+        "lam_plus": "1/2046",
+        "n": 12,
+        "orbit_P_minus": 4194304,
+        "orbit_P_plus": 4188162,
+        "overlap_sq": "1/2048"
+      },
+      {
+        "lam_minus": "1/8192",
+        "lam_plus": "1/8190",
+        "n": 14,
+        "orbit_P_minus": 67108864,
+        "orbit_P_plus": 67084290,
+        "overlap_sq": "1/8192"
+      },
+      {
+        "lam_minus": "1/32768",
+        "lam_plus": "1/32766",
+        "n": 16,
+        "orbit_P_minus": 1073741824,
+        "orbit_P_plus": 1073643522,
+        "overlap_sq": "1/32768"
+      }
+    ]
+  },
+  "sha256": "57a8acd765a5e0151d062bc82e97d41e41f06dbc502b68d137f481a0934d2920"
+}

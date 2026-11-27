@@ -1,0 +1,24 @@
+{
+  "mode": "OUTER_POLYTOPE_AND_CEILINGS",
+  "name": "C13_symplectic_theta_law_and_triple_counts",
+  "payload": {
+    "rows": [
+      {
+        "anticommuting_triples": 1,
+        "formula_value": 1,
+        "n": 1
+      },
+      {
+        "anticommuting_triples": 20,
+        "formula_value": 20,
+        "n": 2
+      },
+      {
+        "anticommuting_triples": 336,
+        "formula_value": 336,
+        "n": 3
+      }
+    ]
+  },
+  "sha256": "f00b4377958ca56e49fd0711758965d710500c1c911e741d02930a7a48aa7bd1"
+}

@@ -1,0 +1,61 @@
+{
+  "mode": "FLAG_AND_DYADIC_WITNESS",
+  "name": "C03_dyadic_rational_bound_magic_witness_family",
+  "payload": {
+    "dyadic_a3_exact_violation": "-1/128",
+    "dyadic_a3_norm_is_square_16": true,
+    "optimal_integer_a4_exact_violation": "-11/736",
+    "rows": [
+      {
+        "Q_a": 40,
+        "Tr_F3_W3": "5/32",
+        "a": 1,
+        "is_negative": false,
+        "norm2": 8
+      },
+      {
+        "Q_a": 13,
+        "Tr_F3_W3": "13/352",
+        "a": 2,
+        "is_negative": false,
+        "norm2": 11
+      },
+      {
+        "Q_a": -4,
+        "Tr_F3_W3": "-1/128",
+        "a": 3,
+        "is_negative": true,
+        "norm2": 16
+      },
+      {
+        "Q_a": -11,
+        "Tr_F3_W3": "-11/736",
+        "a": 4,
+        "is_negative": true,
+        "norm2": 23
+      },
+      {
+        "Q_a": -8,
+        "Tr_F3_W3": "-1/128",
+        "a": 5,
+        "is_negative": true,
+        "norm2": 32
+      },
+      {
+        "Q_a": 5,
+        "Tr_F3_W3": "5/1376",
+        "a": 6,
+        "is_negative": false,
+        "norm2": 43
+      },
+      {
+        "Q_a": 28,
+        "Tr_F3_W3": "1/64",
+        "a": 7,
+        "is_negative": false,
+        "norm2": 56
+      }
+    ]
+  },
+  "sha256": "3f174c83e3781eaca61434e23465ad961b1c0917de06f1c882bddee12269a87d"
+}

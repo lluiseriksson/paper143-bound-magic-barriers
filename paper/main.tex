@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\STAB}{\mathrm{STAB}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
+
+\title{\textbf{Sharp Flag-Channel Spectra, Dyadic Rational Witnesses, Analytic Even-\texorpdfstring{$n$}{n} Bound Magic, Depolarizing Magic-Breaking, and the Anticommuting-Triple Outer Polytope}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher\\
+\small \texttt{ORCID: 0009-0006-7494-9040}}
+
+\date{November 27, 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Kitzinger, Eisert, and Kunjwal~\cite{KitzingerEisertKunjwal2026} recently resolved a long-standing question in quantum resource theory by proving the existence of bound magic in multi-qubit systems: defining $\mathcal{B}_n := \conv\{\mathcal{E}(\rho) : \mathcal{E} \in \PPT_n,\, \rho \in \mathcal{D}_n\}$ as the convex hull of outputs of positive-partial-transpose (PPT) $n$-qubit Pauli channels, they proved that $\mathcal{B}_n$ is tensor-stable and closed under all stabilizer operations, $\mathcal{B}_1 = \STAB_1$, $\mathcal{B}_2 = \STAB_2$, and $\mathcal{B}_n \setminus \STAB_n \neq \emptyset$ for all $n \ge 3$ (via a flag-Pauli channel $\mathcal{F}_n$ for odd $n \ge 3$ and numerical witnesses for even $n$).
+We resolve four structural, analytic, and quantitative problems directly extending~\cite{KitzingerEisertKunjwal2026}, backed by 20 constructive Lean~4.36.0 theorems (zero external imports, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero warnings), 16 AST-audited zero-float exact-rational SHA-256 certificates, and 56 adversarial tests:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Exact Flag-Channel Spectrum Correction, Odd/Even Stabilizer Witness Threshold, \& Dyadic Rational $\mathcal{B}_3(\Q)\setminus\STAB_3$ Witness:} We correct the $n$-qubit flag-set cardinality on p.~8 of~\cite{KitzingerEisertKunjwal2026} from $2^{n-1}(2^{n-1}-1)$ to $|\mathcal{P}_{\mathrm{flag}}^{(n)}| = (2^n-1)(2^{n-1}-1)$ (exact gap $(2^{n-1}-1)^2 > 0$; $21$ vs.\ $12$ at $n=3$) and derive the closed-form Walsh--Hadamard spectrum of $\mathcal{F}_n$ for all $n \ge 2$. Via $\Z[i]$ quadratic Gauss-sum norm factorization, we prove the exact maximum threshold $\alpha_{\max}(n) = \frac{3}{2\sqrt{2}}$ (odd $n$) vs.\ $\alpha_{\max}(n) = 1$ (even $n$) for the witness $W_n(\alpha) = \ketbra{0^n}{0^n} + \ketbra{+^n}{+^n} - \alpha(\ketbra{0^n}{+^n} + \ketbra{+^n}{0^n}) \ge 0$ on $\STAB_n$, obtain purely integer Pauli coefficients for $\widetilde{W}_n = 2^{(3n+1)/2}W_n(\frac{3}{2\sqrt{2}})$, and exhibit the dyadic-rational unit vector $\ket{\psi_3} = \frac{1}{4}(3,1,1,1,1,1,1,1)^T \in \frac{1}{4}\Z^8$ whose PPT output $\mathcal{F}_3(\ketbra{\psi_3}{\psi_3}) \in \mathcal{B}_3(\Q) \setminus \STAB_3$ is certified purely over $\Q$ with $\Tr(\mathcal{F}_3(\ketbra{\psi_3}{\psi_3}) W_3(\frac{3}{2\sqrt{2}})) = -\frac{1}{128}$ (and $-\frac{11}{736}$ at $a=4$).
+  \item \textbf{First Analytic Even-$n$ Bound-Magic Family \& 1-Uniformity for All Even $n \ge 4$:} Constructing the two-orbit self-transpose Pauli channel $\mathcal{G}_n \in \PPT_n$ with exact eigenvalues $(1, \frac{1}{2^{n-1}-2}, \frac{1}{2^{n-1}}, 0)$ across five Pauli orbits, we prove analytically via irrationality of $t_n = 2^{-(n-1)/2}$ that $\rho_B^{\mathrm{even}}(n) = \mathcal{G}_n(\ketbra{\phi_+}{\phi_+}) \in \mathcal{B}_n \setminus \STAB_n$ for every even $n \ge 4$, while every single-qubit marginal equals $I/2$.
+  \item \textbf{Exact $n$-Qubit Depolarizing $\PPT_n$ Threshold, Proof of Conjecture~4 on Depolarizing Channels, \& Parseval Spectral Inequality:} We prove $\mathcal{D}_\lambda \in \PPT_n \iff -\frac{1}{4^n - 1} \le \lambda \le \frac{1}{2^n + 1}$, prove Conjecture~4 of~\cite{KitzingerEisertKunjwal2026} throughout the entire $n$-qubit depolarizing family (using the stabilizer 2-design at $\lambda = \frac{1}{2^n+1}$ and the $\ell_1$-Pauli stabilizer simplex on $[-\frac{1}{4^n-1}, 0]$), and prove $\sum_{\theta_a=+1}\lambda_a^2 \ge \sum_{\theta_a=-1}\lambda_a^2$ for every $\mathcal{E} \in \PPT_n$.
+  \item \textbf{Universal Anticommuting-Triple Outer Polytope $\mathcal{O}_n \supseteq \mathcal{B}_n$ \& Quantitative Distillation Ceilings:} Extending Ruskai's single-qubit octahedral bound~\cite{Ruskai2003} to all $n \ge 1$, we prove $|\lambda_a| + |\lambda_b| + |\lambda_c| \le 1$ on every anticommuting Pauli triple ($T(n) = \frac{(4^n-1)4^n}{12}$ triples) for all $\mathcal{E} \in \PPT_n$, define the tensor-stable, Clifford-covariant outer polytope $\mathcal{O}_n \supseteq \mathcal{B}_n$ ($\mathcal{O}_1 = \STAB_1$), and strengthen Corollary~3 of~\cite{KitzingerEisertKunjwal2026} with exact ceilings: $\Tr(B_{\mathrm{CHSH}}\tau) \le 2$ on all $\tau \in \mathcal{B}_n$ ($n \ge 2$), $\max_{\tau\in\mathcal{B}_2}\bra{\Psi_+}\tau\ket{\Psi_+} = \frac{1}{2}(1 + \frac{1}{\sqrt{2}})$, $\bra{T}\tau\ket{T} \le \frac{1}{2}(1 + \frac{1}{\sqrt{3}})$, and $\bra{H}\tau\ket{H} \le \frac{1}{2}(1 + \frac{1}{\sqrt{2}})$.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{AI Assistance Disclosure.} This research manuscript, its constructive Lean~4.36.0 formalization, and its exact-rational Python verification suite were developed by Lluis Eriksson with interactive assistance from Google Antigravity for proof exploration, formal verification, and typesetting. All mathematical proofs, formal Lean theorems, and exact-rational certificates were mechanically verified; the author takes full responsibility for all claims.
+
+\section{Introduction and Preliminaries}\label{sec:intro}
+
+Nonstabilizerness (``magic'') is the operational resource enabling universal fault-tolerant quantum computation under Clifford gates and Pauli measurements~\cite{BravyiKitaev2005,Veitch2014Resource,ChitambarGour2019}.
+While odd-dimensional qudits admit a discrete Wigner function whose positively represented states immediately exhibit bound magic~\cite{Gross2006Hudson,Veitch2012Negative}, the existence of undistillable nonstabilizer states (``bound magic'') on qubits---analogous to PPT bound entanglement~\cite{Peres1996,Horodecki1998Bound}---remained open since Campbell and Browne~\cite{CampbellBrowne2010} despite extensive structural work on stabilizer polytopes and resource purification~\cite{Reichardt2009,HeinrichGross2019,FangLiu2020,ZurelOkayRaussendorf2020}.
+
+Kitzinger, Eisert, and Kunjwal~\cite{KitzingerEisertKunjwal2026} resolved this question for all $n \ge 3$ qubits by introducing the family $\PPT_n$ of $n$-qubit Pauli channels $\mathcal{E}(\rho) = \sum_{a \in \F_2^{2n}} p_a P_a \rho P_a$ whose composition $\mathcal{T} \circ \mathcal{E}$ with computational-basis transposition $\mathcal{T}(\rho) = \rho^T$ remains completely positive.
+Writing $a = (x_a, z_a) \in \F_2^n \times \F_2^n$, $P_a = i^{x_a \cdot z_a} X^{x_a} Z^{z_a}$, symplectic inner product $[a, b] := (x_a \cdot z_b + z_a \cdot x_b) \bmod 2$, and transpose sign $\theta_a := (-1)^{\#Y(a)} \in \{\pm 1\}$ (where $\#Y(a) = |\{j : x_{a,j} = z_{a,j} = 1\}|$), the Pauli eigenvalues of $\mathcal{E}$ are $\lambda_a = \sum_b p_b (-1)^{[a, b]} \in [-1, 1]$, and Proposition~1 of~\cite{KitzingerEisertKunjwal2026} shows that $(\mathcal{T}\circ\mathcal{E})(\rho) = \sum_b q_b P_b \rho P_b$ with
+\begin{equation}\label{eq:ppt-rates}
+  q_b \;=\; 4^{-n} \sum_{a \in \F_2^{2n}} \theta_a \lambda_a (-1)^{[a, b]}, \qquad \mathcal{E} \in \PPT_n \iff q_b \ge 0 \;\; \forall\, b \in \F_2^{2n}.
+\end{equation}
+Defining $\mathcal{B}_n := \conv\{\mathcal{E}(\rho) : \mathcal{E} \in \PPT_n,\, \rho \in \mathcal{D}_n\}$, Theorem~2 of~\cite{KitzingerEisertKunjwal2026} proves that $\mathcal{B}_n$ is closed under tensor products, Clifford unitaries, appending $\ket{0}$, partial traces, and Pauli measurements, with $\mathcal{B}_1 = \STAB_1$ (via Ruskai~\cite{Ruskai2003,HorodeckiShorRuskai2003}) and $\mathcal{B}_2 = \STAB_2$ (computer-assisted via M\"uller-Hermes~\cite{MullerHermes2021} and the $\Lambda$-polytope~\cite{ZurelOkayRaussendorf2020}).
+Corollary~3 of~\cite{KitzingerEisertKunjwal2026} then shows that $\mathcal{B}_n \setminus \STAB_n \neq \emptyset$ for all $n \ge 3$ using the 3-qubit Fano-flag channel $\mathcal{F}$~\cite{LevaySanigaVrana2008} (generalized analytically to odd $n \ge 3$ via Proposition~5), while leaving open: (i)~the exact even-$n$ analytic construction (since $t = 2^{-n/2} \in \Q$ for even $n$ breaks Proposition~5), (ii)~Conjecture~4 (whether outputs of entanglement-breaking Pauli channels generate $\STAB_n$), (iii)~explicit rational/elementary witnesses avoiding irrational state entries, and (iv)~explicit quantitative fidelity ceilings replacing Corollary~3's qualitative compactness bound $\max_{\tau\in\mathcal{B}_k}\bra{\psi}\tau\ket{\psi} < 1$.
+
+Table~\ref{tab:summary} summarizes our four main theorems resolving these questions.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Summary of structural, analytic, and quantitative results extending~\cite{KitzingerEisertKunjwal2026}.}
+\label{tab:summary}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+\textbf{Aspect} & \textbf{Kitzinger et al.~\cite{KitzingerEisertKunjwal2026}} & \textbf{This Paper} \\
+\midrule
+Flag channel $\mathcal{F}_n$ \& witness $W_n(\alpha)$ & $|\mathcal{P}_{\mathrm{flag}}^{(n)}|$ written as $2^{n-1}(2^{n-1}-1)$ (p.~8); $W_3(\frac{3}{2\sqrt{2}})$ on irrational $\ket{\phi_+}$ & Exact $|\mathcal{P}_{\mathrm{flag}}^{(n)}| = (2^n-1)(2^{n-1}-1)$ (gap $(2^{n-1}-1)^2$); sharp $\alpha_{\max}(n) = \frac{3}{2\sqrt{2}}$ (odd) vs.\ $1$ (even); dyadic $\ket{\psi_3} = \frac{1}{4}(3,1,\dots,1)^T \in \frac{1}{4}\Z^8$ gives $\Tr = -\frac{1}{128}$ (Thm.~\ref{thm:flag-dyadic}) \\
+Even-$n$ bound magic ($n \ge 4$) & Proposition~5 restricted to odd $n$; even $n$ numerical only & Explicit two-orbit $\mathcal{G}_n \in \PPT_n$ proves $\rho_B^{\mathrm{even}}(n) \in \mathcal{B}_n \setminus \STAB_n$ analytically for all even $n \ge 4$, and 1-uniformity (Thm.~\ref{thm:even-n}) \\
+Depolarizing $\mathcal{D}_\lambda$ \& Conjecture~4 & Conjecture~4 proved for $n=1$; open for $n \ge 2$ & Exact $\PPT_n$ interval $[-\frac{1}{4^n-1}, \frac{1}{2^n+1}]$; Conjecture~4 proved on full $\mathcal{D}_\lambda$ family for all $n \ge 1$; Parseval $\sum_+\lambda_a^2 \ge \sum_-\lambda_a^2$ (Thm.~\ref{thm:depolarizing}) \\
+Distillation ceilings (Corollary~3) & Qualitative $\max_{\tau\in\mathcal{B}_k}\bra{\psi}\tau\ket{\psi} < 1$ via compactness & Explicit tensor-stable $\mathcal{O}_n \supseteq \mathcal{B}_n$ ($T(n)=\frac{(4^n-1)4^n}{12}$ triples); $\Tr(B_{\mathrm{CHSH}}\tau) \le 2$; exact tight ceilings for $\ket{\Psi_+}$, $\ket{T}$, $\ket{H}$ (Thm.~\ref{thm:outer-polytope}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Flag-Channel Spectrum Correction, Odd/Even Witness Threshold, and Dyadic Rational Bound Magic}\label{sec:flag-dyadic}
+
+For $n \ge 2$, let $\mathcal{Z}_n := \{P_a : x_a = 0\}$, $\mathcal{X}_n := \{P_a : z_a = 0\}$, and define the $n$-qubit flag-Pauli set
+\begin{equation}\label{eq:pflag}
+  \mathcal{P}_{\mathrm{flag}}^{(n)} \;:=\; \bigl\{a \in \F_2^{2n} : \theta_a = +1,\; x_a \neq 0,\; z_a \neq 0\bigr\}.
+\end{equation}
+
+\begin{theorem}[Flag-Channel Spectrum, Odd/Even Witness Threshold, and Dyadic Rational Witness]\label{thm:flag-dyadic}
+\leavevmode
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Cardinality Correction \& Exact Spectrum} {\normalfont(cardinality \& cleared-denominator eigenvalue arithmetic in Lean \texttt{thm01}--\texttt{thm02}, exact spectra in Cert.~\texttt{C01})}\textbf{:} For every $n \ge 2$,
+  \begin{equation}\label{eq:flag-card}
+    \bigl|\mathcal{P}_{\mathrm{flag}}^{(n)}\bigr| \;=\; (2^n - 1)(2^{n-1} - 1),
+  \end{equation}
+  strictly exceeding the formula $2^{n-1}(2^{n-1}-1)$ printed on p.~8 of~\cite{KitzingerEisertKunjwal2026} by $(2^{n-1}-1)^2 \ge 1$ ($21$ vs.\ $12$ at $n = 3$). The channel $\mathcal{F}_n(\rho) := 2^{-n}\rho + \frac{1}{2^n(2^{n-1}-1)}\sum_{a\in\mathcal{P}_{\mathrm{flag}}^{(n)}} P_a\rho P_a$ has exact Pauli eigenvalues $\lambda_0 = 1$, $\lambda_a = \frac{1}{2^{n-1}-1}$ for $a \in \mathcal{P}_{\mathrm{flag}}^{(n)}$, and $\lambda_a = 0$ otherwise, so $\mathcal{T}\circ\mathcal{F}_n = \mathcal{F}_n \in \PPT_n$.
+  \item \textbf{Exact Odd/Even Stabilizer Threshold} {\normalfont(Lean \texttt{thm03}, Cert.~\texttt{C04})}\textbf{:} For $W_n(\alpha) := \ketbra{0^n}{0^n} + \ketbra{+^n}{+^n} - \alpha(\ketbra{0^n}{+^n} + \ketbra{+^n}{0^n})$, the largest $\alpha \in \R$ satisfying $\bra{s}W_n(\alpha)\ket{s} \ge 0$ for every pure $n$-qubit stabilizer state $\ket{s}$ is
+  \begin{equation}\label{eq:alpha-max}
+    \alpha_{\max}(n) \;=\;
+    \begin{cases}
+      \dfrac{3}{2\sqrt{2}} & (n \ge 1\text{ odd}),\\[6pt]
+      1 & (n \ge 2\text{ even}),
+    \end{cases}
+  \end{equation}
+  saturated by $\ket{+^k, 0^{k+1}}$ for odd $n = 2k+1$, and by $\ket{i, -i}^{\otimes n/2}$ for even $n$.
+  \item \textbf{Integer-Coefficient Pauli Witness \& Dyadic Rational Bound Magic} {\normalfont(Lean \texttt{thm04}--\texttt{thm05}, Certs.~\texttt{C02}--\texttt{C03})}\textbf{:} For every odd $n = 2k+1 \ge 3$, the rescaled witness $\widetilde{W}_n := 2^{(3n+1)/2} W_n(\frac{3}{2\sqrt{2}})$ has purely integer Pauli expansion
+  \begin{equation}\label{eq:wtilde}
+    \widetilde{W}_n \;=\; (2^{k+2}-3)I + (2^{k+1}-3)\!\sum_{a\in (\mathcal{Z}_n\cup\mathcal{X}_n)\setminus\{0\}}\! P_a \;-\; 3\!\sum_{a\in\mathcal{P}_{\mathrm{flag}}^{(n)}}\! (-1)^{\#Y(a)/2} P_a,
+  \end{equation}
+  is nonnegative on $\STAB_n$, and achieves $\Tr(\mathcal{F}_n(\ketbra{\phi_+}{\phi_+}) W_n(\frac{3}{2\sqrt{2}})) = -(\frac{3}{2\sqrt{2}} - 1)2^{1-n} < 0$. At $n = 3$, for every integer-amplitude vector $\ket{\psi_a} := (a, 1, 1, 1, 1, 1, 1, 1)^T/\sqrt{a^2+7}$ ($a \in \Z$),
+  \begin{equation}\label{eq:dyadic-quad}
+    \Tr\Bigl(\mathcal{F}_3(\ketbra{\psi_a}{\psi_a})\, W_3\!\bigl(\tfrac{3}{2\sqrt{2}}\bigr)\Bigr) \;=\; \frac{5a^2 - 42a + 77}{32(a^2 + 7)},
+  \end{equation}
+  which is strictly negative if and only if $a \in \{3, 4, 5\}$. In particular, $a = 3$ gives the \emph{dyadic-rational unit vector} $\ket{\psi_3} = \frac{1}{4}(3, 1, 1, 1, 1, 1, 1, 1)^T \in \frac{1}{4}\Z^8$ with $\mathcal{F}_3(\ketbra{\psi_3}{\psi_3}) \in \mathcal{B}_3(\Q) \setminus \STAB_3$ certified purely in $\Q$ by $\Tr = -\frac{1}{128} < 0$, and $a = 4$ achieves $\Tr = -\frac{11}{736} \approx -0.01495 < 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~The single-qubit transpose sign sum obeys $\sum_{b\in\F_2^2} \theta_b (-1)^{[a, b]} = 2\theta_a$ (checked directly for $I, X, Z, Y$), hence by tensor multiplicativity $\sum_{b\in\F_2^{2n}} \theta_b (-1)^{[a, b]} = 2^n \theta_a$.
+Setting $a = 0$ gives $\#\{b : \theta_b = +1\} = \frac{1}{2}(4^n + 2^n) = 2^{n-1}(2^n + 1)$.
+Since every $b \in \mathcal{Z}_n \cup \mathcal{X}_n$ has $\#Y(b) = 0$ ($\theta_b = +1$) and $|\mathcal{Z}_n| = |\mathcal{X}_n| = 2^n$ with $\mathcal{Z}_n \cap \mathcal{X}_n = \{0\}$, inclusion--exclusion yields $|\mathcal{P}_{\mathrm{flag}}^{(n)}| = 2^{n-1}(2^n + 1) - 2\cdot 2^n + 1 = (2^n - 1)(2^{n-1} - 1)$ (Lean~\texttt{thm01}), so $p_0 + |\mathcal{P}_{\mathrm{flag}}^{(n)}| p_{\mathrm{flag}} = 1$.
+For the Walsh--Hadamard character sum $S_a := \sum_{b\in\mathcal{P}_{\mathrm{flag}}^{(n)}} (-1)^{[a, b]}$, writing $\mathbf{1}_{\theta_b=+1} = \frac{1+\theta_b}{2}$ and subtracting $\mathcal{Z}_n$, $\mathcal{X}_n$ (adding back $b=0$) yields
+\[
+  S_a \;=\; 2^{2n-1}\delta_{a,0} + 2^{n-1}\theta_a - 2^n\delta_{x_a,0} - 2^n\delta_{z_a,0} + 1.
+\]
+Evaluating $S_a$ across the five disjoint cases gives $S_0 = (2^n-1)(2^{n-1}-1)$ ($\lambda_0 = 1$), $S_a = 2^{n-1} + 1$ for $a \in \mathcal{P}_{\mathrm{flag}}^{(n)}$ ($\lambda_a = 2^{-n} + \frac{2^{n-1}+1}{2^n(2^{n-1}-1)} = \frac{1}{2^{n-1}-1}$), and $S_a = -(2^{n-1}-1)$ whenever $a \in (\mathcal{Z}_n \cup \mathcal{X}_n)\setminus\{0\}$ or $\theta_a = -1$ ($\lambda_a = 0$; Lean~\texttt{thm02}). Because $\lambda_a = 0$ whenever $\theta_a = -1$, $\theta_a\lambda_a = \lambda_a$ for all $a$, so $q_b = p_b \ge 0$ and $\mathcal{T}\circ\mathcal{F}_n = \mathcal{F}_n \in \PPT_n$.
+
+(2)~Let $\ket{s}$ be any pure $n$-qubit stabilizer state with $\braket{0^n}{s} \neq 0$ and $\braket{+^n}{s} \neq 0$ (otherwise $\bra{s}W_n(\alpha)\ket{s} \ge 0$ trivially for all $\alpha$).
+By the standard affine-subspace / quadratic-phase representation of stabilizer states, $\ket{s} = 2^{-d/2}\sum_{x\in A} i^{q(x)}\ket{x}$ for a linear subspace $A \subseteq \F_2^n$ of dimension $d$ ($0 \in A$ since $\braket{0^n}{s} \neq 0$) and a quadratic form $q : A \to \Z/4\Z$ with $q(0) = 0$.
+Thus $u := |\braket{0^n}{s}|^2 = 2^{-d}$, while $\braket{+^n}{s} = 2^{-(n+d)/2} G$ where the quadratic Gauss sum $G := \sum_{x\in A} i^{q(x)} \in \Z[i]$ is nonzero and satisfies $G = \pm i^r (1 + i)^m$ for an integer $m \ge 0$ (hence $|G|^2 = 2^m$ and $v := |\braket{+^n}{s}|^2 = 2^{m - n - d}$).
+When $n$ is \emph{odd}:
+\begin{itemize}[leftmargin=*,nosep]
+  \item If $m$ is odd, then $G / |G| = \pm(1 \pm i)/\sqrt{2}$, so $|\operatorname{Re}(G)| = |G|/\sqrt{2}$ and $2\operatorname{Re}(\braket{0^n}{s}\braket{s}{+^n}) \le \sqrt{2}\sqrt{uv}$. By AM--GM, $u + v \ge 2\sqrt{uv} = \sqrt{2}(\sqrt{2}\sqrt{uv}) > \frac{3}{2\sqrt{2}}(\sqrt{2}\sqrt{uv})$ since $16 > 9$.
+  \item If $m$ is even, then $m - n$ is odd, so $v / u = 2^{m - n}$ satisfies either $v \ge 2u$ or $u \ge 2v$. By Lean~\texttt{thm03}, $2(u+v)^2 \ge 9uv$, i.e.\ $u + v \ge \frac{3}{2\sqrt{2}}(2\sqrt{uv}) \ge \frac{3}{2\sqrt{2}}\cdot 2\operatorname{Re}(\braket{0^n}{s}\braket{s}{+^n})$, with equality for every odd $n = 2k + 1$ at $\ket{s} = \ket{+^k, 0^{k+1}}$ (where $u = 2^{-k}$, $v = 2^{-(k+1)}$, $u = 2v$, and $G = 2^k > 0$, saturating $\frac{u+v}{2\sqrt{uv}} = \frac{3}{2\sqrt{2}}$ identically; at $n = 1$ this is $\ket{0}$, and at $n = 3$ both $\ket{+, 0, 0}$ and $\ket{+, +, 0}$ saturate $\frac{3}{2\sqrt{2}}$).
+\end{itemize}
+When $n$ is \emph{even}, AM--GM gives $u + v \ge 2\sqrt{uv}$ ($\alpha_{\max}(n) \ge 1$), and $\ket{s} = \ket{i, -i}^{\otimes n/2}$ achieves $\braket{0^n}{s} = 2^{-n/2}$ and $\braket{+^n}{s} = (\frac{1+i}{2}\frac{1-i}{2})^{n/2} = 2^{-n/2}$, saturating $\alpha_{\max}(n) = 1$.
+
+(3)~For odd $n = 2k+1 \ge 3$, $\ketbra{0^n}{0^n} = 2^{-n}\sum_{a\in\mathcal{Z}_n} P_a$, $\ketbra{+^n}{+^n} = 2^{-n}\sum_{a\in\mathcal{X}_n} P_a$, and a direct trace calculation on $\ketbra{0^n}{+^n} + \ketbra{+^n}{0^n}$ yields $\Tr(P_a(\ketbra{0^n}{+^n} + \ketbra{+^n}{0^n})) = 2^{1 - n/2}(-1)^{\#Y(a)/2}$ if $\theta_a = +1$ and $0$ if $\theta_a = -1$.
+Substituting $\alpha = \frac{3}{2\sqrt{2}}$ and multiplying by $2^{(3n+1)/2} = 2^{3k+2}$ cancels all $\sqrt{2}$ factors (since $\alpha \cdot 2^{1-n/2}\cdot 2^{(3n+1)/2}/2^n = 3$), yielding~\eqref{eq:wtilde} with purely integer coefficients (Lean~\texttt{thm05}, Cert.~\texttt{C02}).
+Since $\mathcal{F}_n$ is self-adjoint, kills $(\mathcal{Z}_n\cup\mathcal{X}_n)\setminus\{0\}$, fixes $I$, and scales $\mathcal{P}_{\mathrm{flag}}^{(n)}$ by $\frac{1}{2^{n-1}-1}$, applying $\mathcal{F}_n$ to $\ketbra{\phi_+}{\phi_+}$ gives $\Tr(\mathcal{F}_n(\ketbra{\phi_+}{\phi_+}) W_n(\frac{3}{2\sqrt{2}})) = -(\frac{3}{2\sqrt{2}}-1)2^{1-n} < 0$.
+At $n = 3$, expanding $\mathcal{F}_3(\widetilde{W}_3) = 5 I - \sum_{a\in\mathcal{P}_{\mathrm{flag}}^{(3)}} (-1)^{\#Y(a)/2} P_a$ in the computational basis yields the exact $8\times 8$ integer matrix with $5$ on the diagonal, $-3$ on entries $(0, j)$ and $(j, 0)$ ($j \ge 1$), and $+1$ on off-diagonal entries $(i, j)$ ($i \neq j \ge 1$) (Cert.~\texttt{C03}).
+Evaluating $\bra{\psi_a}\mathcal{F}_3(\widetilde{W}_3)\ket{\psi_a}$ on $(a, 1, \dots, 1)^T$ gives $5a^2 + 2\cdot 7(-3)a + 7\cdot 5 + 7\cdot 6\cdot 1 = 5a^2 - 42a + 77$, proving~\eqref{eq:dyadic-quad}; Lean~\texttt{thm04} certifies $Q(3) = -4$ ($3^2+7 = 16 = 4^2$), $Q(4) = -11$, $Q(5) = -8$, and $Q(a) > 0$ for all integers $a \le 2$ or $a \ge 6$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_flag_correction_and_dyadic_witness.png}
+  \caption{(a)~Exact $n$-qubit flag-Pauli cardinality $(2^n-1)(2^{n-1}-1)$ vs.\ the formula printed on p.~8 of~\cite{KitzingerEisertKunjwal2026} (Theorem~\ref{thm:flag-dyadic}). (b)~Exact rational witness curve $\Tr(\mathcal{F}_3(\omega_a) W_3(\frac{3}{2\sqrt{2}})) = \frac{5a^2-42a+77}{32(a^2+7)}$, isolating the dyadic bound-magic state at $a = 3$ ($\Tr = -\frac{1}{128}$) and optimal integer state at $a = 4$ ($\Tr = -\frac{11}{736}$).}
+  \label{fig:flag-dyadic}
+\end{figure}
+
+\section{First Analytic Even-\texorpdfstring{$n$}{n} Bound-Magic Construction and 1-Uniformity}\label{sec:even-n}
+
+Proposition~5 of~\cite{KitzingerEisertKunjwal2026} relies on the irrationality of the stabilizer overlap $t = \braket{u}{v} = 2^{-n/2}$ between $\ket{0^n}$ and $\ket{+^n}$, which holds only for odd $n$.
+To obtain an analytic proof for \emph{every} even $n \ge 4$, we replace the last two qubits of $\ket{+^n}$ by the Bell stabilizer state $\ket{\Phi^+} = (\ket{00}+\ket{11})/\sqrt{2}$ so that the overlap becomes $t_n = 2^{-(n-1)/2} \notin \Q$, and construct an explicit two-orbit self-transpose $\PPT_n$ channel $\mathcal{G}_n$ adapted to the non-trivial stabilizer intersection $H_u \cap H_v = \{I, P_0\}$.
+
+Specifically, for any $n \ge 3$, define the two maximal isotropic (Lagrangian) subgroups in $\F_2^{2n}$
+\begin{align*}
+  H_u &\;:=\; \{Z^z : z \in \F_2^n\},\\
+  H_v &\;:=\; \bigl\{X^{x_{<n-1}} \otimes Q : x_{<n-1} \in \F_2^{n-2},\; Q \in \{II, XX, ZZ, YY\}\bigr\},
+\end{align*}
+which are the unsigned Pauli supports of the stabilizer groups of $\ket{u} := \ket{0^n}$ and $\ket{v} := \ket{+^{n-2}} \otimes \ket{\Phi^+}$, respectively (stabilizing $\ket{u}$ and $\ket{v}$ up to signs; e.g., $-I^{\otimes(n-2)}\otimes YY$ stabilizes $\ket{v}$), and satisfy $H_u \cap H_v = \{I, P_0\}$ where $P_0 := I^{\otimes (n-2)} \otimes Z_{n-1} Z_n$ stabilizes both states with eigenvalue $+1$.
+Partition the remaining even-$Y$ Paulis into two orbits according to commutation with $P_0$:
+\begin{align}\label{eq:two-orbits}
+  \mathcal{P}^+ &\;:=\; \bigl\{a : \theta_a = +1,\; a \notin H_u \cup H_v,\; [a, P_0] = 0\bigr\},\\
+  \mathcal{P}^- &\;:=\; \bigl\{a : \theta_a = +1,\; a \notin H_u \cup H_v,\; [a, P_0] = 1\bigr\}.\nonumber
+\end{align}
+
+\begin{theorem}[Analytic Even-$n$ Bound Magic and 1-Uniformity for All Even $n \ge 4$]\label{thm:even-n}
+Let $n \ge 3$ and $m := 2^{n-1}$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Two-Orbit $\PPT_n$ Channel $\mathcal{G}_n$} {\normalfont(Lean \texttt{thm06}--\texttt{thm08}, Cert.~\texttt{C05})}\textbf{:} The orbit sizes are $|\mathcal{P}^+| = (m-2)(m-1)$ and $|\mathcal{P}^-| = m^2$, partitioning $\{a : \theta_a = +1\} = (H_u \cup H_v) \sqcup \mathcal{P}^+ \sqcup \mathcal{P}^-$. The Pauli channel
+  \begin{equation}\label{eq:G-channel}
+    \mathcal{G}_n(\rho) \;:=\; \frac{1}{2^n}\rho \;+\; \frac{1}{2^n(2^{n-1}-2)}\sum_{a\in\mathcal{P}^+} P_a\rho P_a \;+\; \frac{1}{2^{2n-1}}\sum_{a\in\mathcal{P}^-} P_a\rho P_a
+  \end{equation}
+  is a valid CPTP map with exact Pauli eigenvalues
+  \begin{equation}\label{eq:G-spectrum}
+    \lambda_a(\mathcal{G}_n) \;=\;
+    \begin{cases}
+      1 & a = 0,\\
+      \dfrac{1}{2^{n-1}-2} & a \in \mathcal{P}^+,\\[6pt]
+      \dfrac{1}{2^{n-1}} & a \in \mathcal{P}^-,\\[4pt]
+      0 & a \in (H_u \cup H_v)\setminus\{0\} \text{ or } \theta_a = -1.
+    \end{cases}
+  \end{equation}
+  Hence $\mathcal{T} \circ \mathcal{G}_n = \mathcal{G}_n \in \PPT_n$ for every $n \ge 3$.
+  \item \textbf{Analytic Even-$n$ Bound Magic} {\normalfont(Lean \texttt{thm09}, Certs.~\texttt{C06}--\texttt{C07})}\textbf{:} For every even $n \ge 4$, let $\ket{\phi_\pm} := (\ket{u} \pm \ket{v})/\sqrt{2(1 \pm t_n)}$ with $t_n := \braket{u}{v} = 2^{-(n-1)/2} \notin \Q$. Then $\rho_B^{\mathrm{even}}(n) := \mathcal{G}_n(\ketbra{\phi_+}{\phi_+})$ satisfies
+  \begin{equation}\label{eq:even-kernel}
+    \bra{\phi_-}\rho_B^{\mathrm{even}}(n)\ket{\phi_-} \;=\; 0, \qquad
+    \bra{\phi_+}\rho_B^{\mathrm{even}}(n)\ket{\phi_+} \;\ge\; 2^{-n} \;>\; 0,
+  \end{equation}
+  proving analytically that $\rho_B^{\mathrm{even}}(n) \in \mathcal{B}_n \setminus \STAB_n$ for every even $n \ge 4$.
+  \item \textbf{Exact 1-Uniformity} {\normalfont(weight-1 partition count in Lean \texttt{thm10}, exact $n=4$ check in Certs.~\texttt{C06}, \texttt{C08})}\textbf{:} For every even $n \ge 4$, every weight-1 Pauli $P$ satisfies $\Tr(P\rho_B^{\mathrm{even}}(n)) = 0$; equivalently, every single-qubit reduced density matrix of $\rho_B^{\mathrm{even}}(n)$ equals $I/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Clearly $|H_u| = |H_v| = 2^n$, $|H_u \cap H_v| = |\{I, P_0\}| = 2$, so $|H_u \cup H_v| = 2^{n+1} - 2$.
+Every $a \in H_u \cup H_v$ has $\theta_a = +1$ (since $YY$ has two $Y$'s) and $[a, P_0] = 0$.
+Among all $4^n$ Paulis, exactly $4^n/2 = 2^{2n-1}$ anticommute with $P_0$; of those, the last two qubits must carry an element of $\{IX, IY, XI, YI, XZ, YZ, ZX, ZY\}$, which pairs each even-$Y$ prefix on the first $n-2$ qubits with $4$ even-$Y$ suffixes and each odd-$Y$ prefix with $4$ odd-$Y$ suffixes, giving $|\mathcal{P}^-| = \frac{1}{2}\cdot 2^{2n-1} = 2^{2n-2} = m^2$.
+By subtraction, $|\mathcal{P}^+| = m(2m+1) - (4m-2) - m^2 = (m-2)(m-1)$ (Lean~\texttt{thm06}), and the probabilities sum to $2^{-n} + \frac{(m-2)(m-1)}{2^n(m-2)} + \frac{m^2}{2^{2n-1}} = \frac{m}{2^n} + \frac{1}{2} = 1$ (Lean~\texttt{thm07}).
+
+For the Walsh--Hadamard sums $S_a^+ := \sum_{b\in\mathcal{P}^+} (-1)^{[a, b]}$ and $S_a^- := \sum_{b\in\mathcal{P}^-} (-1)^{[a, b]}$, note that $\mathbf{1}_{[b, P_0] = 0} = \frac{1 + (-1)^{[b, P_0]}}{2}$ and $\mathbf{1}_{[b, P_0] = 1} = \frac{1 - (-1)^{[b, P_0]}}{2}$, while $\sum_b \theta_b (-1)^{[a + P_0, b]} = 2^n \theta_{a+P_0} = 2^n \theta_a (-1)^{[a, P_0]}$ (since $\theta_{P_0} = +1$; cf.\ Theorem~\ref{thm:outer-polytope}).
+Using $\sum_{b\in H_u} (-1)^{[a,b]} = 2^n \mathbf{1}_{a\in H_u}$ and $\sum_{b\in H_v} (-1)^{[a,b]} = 2^n \mathbf{1}_{a\in H_v}$ (since $H_u, H_v$ are self-dual Lagrangian subspaces) yields:
+\begin{align*}
+  S_a^- &= \frac{1}{4}\Bigl(4^n(\delta_{a,0} - \delta_{a,P_0}) + 2^n\theta_a\bigl(1 - (-1)^{[a, P_0]}\bigr)\Bigr) = m^2(\delta_{a,0} - \delta_{a,P_0}) + m\,\theta_a\,\mathbf{1}_{[a, P_0]=1},\\
+  S_a^+ &= m^2(\delta_{a,0} + \delta_{a,P_0}) + m\,\theta_a\,\mathbf{1}_{[a, P_0]=0} - 2m(\mathbf{1}_{a\in H_u} + \mathbf{1}_{a\in H_v}) + 1 + (-1)^{[a, P_0]}.
+\end{align*}
+Evaluating $\lambda_a(\mathcal{G}_n) = \frac{1}{2m} + \frac{S_a^+}{2m(m-2)} + \frac{S_a^-}{2m^2}$ across all orbits (cleared-denominator algebra in Lean~\texttt{thm08}, exact spectra for $n=3,4$ in Cert.~\texttt{C05}) gives~\eqref{eq:G-spectrum} directly: on $\mathcal{P}^+$, $(S_a^+, S_a^-) = (m+2, 0)$ yields $\frac{1}{m-2}$; on $\mathcal{P}^-$, $(S_a^+, S_a^-) = (0, m)$ yields $\frac{1}{2m} + 0 + \frac{m}{2m^2} = \frac{1}{m}$; on $(H_u \cup H_v)\setminus\{0, P_0\}$, $(2-m, 0)$ yields $0$; on $\{P_0\}$, $((m-2)(m-1), -m^2)$ yields $0$; and on odd-$Y$ Paulis ($\theta_a = -1$), if $[a, P_0] = 0$ then $(S_a^+, S_a^-) = (2-m, 0)$ gives $\lambda_a = \frac{1}{2m} + \frac{2-m}{2m(m-2)} = 0$, whereas if $[a, P_0] = 1$ then $(S_a^+, S_a^-) = (0, -m)$ gives $\lambda_a = \frac{1}{2m} - \frac{m}{2m^2} = 0$.
+Thus $\lambda_a = 0$ on \emph{every} odd-$Y$ Pauli, confirming $\mathcal{T}\circ\mathcal{G}_n = \mathcal{G}_n \in \PPT_n$.
+
+(2)~Observe that $\ket{u} = \ket{0^n}$ and $\ket{v} = \ket{+^{n-2}}\otimes\ket{\Phi^+}$ are real stabilizer states whose Pauli expectations $\bra{u}P_a\ket{u}$ and $\bra{v}P_a\ket{v}$ are nonzero only on $H_u$ and $H_v$, respectively (and on $P_0 \in H_u \cap H_v$, $\bra{u}P_0\ket{u} = \bra{v}P_0\ket{v} = +1$).
+Because $\mathcal{G}_n$ annihilates $(H_u \cup H_v)\setminus\{I\}$ and all odd-$Y$ Paulis, for any $a \in \mathcal{P}^+ \cup \mathcal{P}^-$ we have $\bra{u}P_a\ket{u} = \bra{v}P_a\ket{v} = 0$, while $\bra{u}P_a\ket{v} = \bra{v}P_a\ket{u} \in \R$ (as $P_a$ is real symmetric).
+Hence $\bra{\phi_\pm}P_a\ket{\phi_\pm} = \pm \frac{\bra{u}P_a\ket{v}}{1\pm t_n}$ for all $a \in \mathcal{P}^+\cup\mathcal{P}^-$, and since $\mathcal{G}_n$ preserves the trace ($\lambda_0 = 1$) while mapping $H_u\setminus\{I\}$ and $H_v\setminus\{I\}$ to $0$:
+\[
+  \bra{\phi_-}P_a\ket{\phi_+} \;=\; \frac{\bra{u}P_a\ket{u} - \bra{v}P_a\ket{v}}{2\sqrt{1 - t_n^2}} \;=\; 0 \quad (\forall\, a \in \{I\} \cup \mathcal{P}^+ \cup \mathcal{P}^-).
+\]
+Consequently, every Kraus operator $P_a$ with $p_a(\mathcal{G}_n) > 0$ satisfies $\bra{\phi_-}P_a\ket{\phi_+} = 0$, proving $\bra{\phi_-}\mathcal{G}_n(\ketbra{\phi_+}{\phi_+})\ket{\phi_-} = 0$ identically!
+Meanwhile, the identity Kraus term gives $\bra{\phi_+}\mathcal{G}_n(\ketbra{\phi_+}{\phi_+})\ket{\phi_+} \ge 2^{-n}|\braket{\phi_+}{\phi_+}|^2 = 2^{-n} > 0$.
+Since $n = 2k \ge 4$ is even, $n - 1 = 2k - 1$ is odd, so $2^{n-1}$ is not a square (Lean~\texttt{thm09}), whence $t_n = 2^{-(n-1)/2} \notin \Q$.
+By Proposition~5 of~\cite{KitzingerEisertKunjwal2026}, any pure stabilizer state $\ket{s}$ satisfies $2(1 \mp t_n)|\braket{\phi_\mp}{s}|^2 = c \mp t_n m$ with $c, m \in \Q$, so $\braket{\phi_-}{s} = 0 \implies c = m = 0 \implies \braket{\phi_+}{s} = 0$.
+If $\rho_B^{\mathrm{even}}(n) \in \STAB_n$ were a convex combination of stabilizer projectors, $\bra{\phi_-}\rho_B^{\mathrm{even}}(n)\ket{\phi_-} = 0$ would force $\bra{\phi_+}\rho_B^{\mathrm{even}}(n)\ket{\phi_+} = 0$, contradicting~\eqref{eq:even-kernel}.
+
+(3)~Of the $3n$ weight-1 Paulis (Lean~\texttt{thm10}): all $n$ operators $Z_j$ lie in $H_u\setminus\{I\}$, the $n-2$ operators $X_1,\dots,X_{n-2}$ lie in $H_v\setminus\{I\}$, and all $n$ operators $Y_j$ have odd $\#Y$, so $\mathcal{G}_n$ kills all $3n - 2$ of them.
+The remaining two operators $X_{n-1}, X_n \in \mathcal{P}^-$ flip the parity of the last two qubits, whereas both $\ket{u}$ and $\ket{v}$ lie strictly in the $P_0 = Z_{n-1}Z_n = +1$ even-parity subspace; therefore $\bra{\phi_+}X_{n-1}\ket{\phi_+} = \bra{\phi_+}X_n\ket{\phi_+} = 0$ already on the input state (Certs.~\texttt{C06}, \texttt{C08}).
+Thus all $3n$ weight-1 Pauli expectations vanish, and every single-qubit reduced state of $\rho_B^{\mathrm{even}}(n)$ is $I/2$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_even_n_spectrum_and_depolarizing_conjecture4.png}
+  \caption{(a)~Eigenvalues $\lambda_+ = (2^{n-1}-2)^{-1}$, $\lambda_- = 2^{-(n-1)}$ and kernel gap lower bound $2^{-n}$ of the even-$n$ two-orbit $\PPT_n$ channel $\mathcal{G}_n$ (Theorem~\ref{thm:even-n}). (b)~Exact $\PPT_n$ and proved magic-breaking interval $[-\frac{1}{4^n-1}, \frac{1}{2^n+1}]$ of the $n$-qubit depolarizing channel $\mathcal{D}_\lambda$ (Theorem~\ref{thm:depolarizing}).}
+  \label{fig:even-dep}
+\end{figure}
+
+\section{Exact Depolarizing \texorpdfstring{$\PPT_n$}{PPTn} Threshold, Conjecture~4, and Parseval Spectral Inequality}\label{sec:depolarizing}
+
+Conjecture~4 of~\cite{KitzingerEisertKunjwal2026} asks whether the convex hull of outputs of entanglement-breaking (EB) $n$-qubit Pauli channels equals $\STAB_n$.
+We resolve this conjecture completely across the entire $n$-qubit depolarizing family $\mathcal{D}_\lambda(\rho) := \lambda\rho + (1-\lambda)\frac{I}{2^n}$ for every $n \ge 1$, and establish a universal spectral inequality for all $\PPT_n$ channels.
+
+\begin{theorem}[Depolarizing $\PPT_n$ Interval, Magic-Breaking Proof of Conjecture~4, and Parseval Inequality]\label{thm:depolarizing}
+\leavevmode
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Exact $\PPT_n$ = EB Interval} {\normalfont(Lean \texttt{thm11}, Cert.~\texttt{C09})}\textbf{:} For every $n \ge 1$ and $\lambda \in \R$, the depolarizing channel $\mathcal{D}_\lambda$ is CPTP and lies in $\PPT_n$ if and only if
+  \begin{equation}\label{eq:dep-interval}
+    -\frac{1}{4^n - 1} \;\le\; \lambda \;\le\; \frac{1}{2^n + 1},
+  \end{equation}
+  which coincides identically with the entanglement-breaking interval of $\mathcal{D}_\lambda$.
+  \item \textbf{Proof of Conjecture~4 on All $n$-Qubit Depolarizing Channels} {\normalfont(Lean \texttt{thm12}--\texttt{thm14}, Certs.~\texttt{C10}--\texttt{C11})}\textbf{:} For every $n \ge 1$ and every $\lambda \in [-\frac{1}{4^n-1}, \frac{1}{2^n+1}]$, the depolarizing channel $\mathcal{D}_\lambda$ is \emph{magic-breaking}: $\mathcal{D}_\lambda(\mathcal{D}_n) \subseteq \STAB_n$.
+  \item \textbf{Universal $\PPT_n$ Parseval Spectral Inequality} {\normalfont(Lean \texttt{thm15}, Cert.~\texttt{C12})}\textbf{:} Every $\mathcal{E} \in \PPT_n$ with Pauli eigenvalues $\{\lambda_a\}$ satisfies
+  \begin{equation}\label{eq:parseval}
+    \sum_{\theta_a = +1} \lambda_a^2 \;\ge\; \sum_{\theta_a = -1} \lambda_a^2,
+  \end{equation}
+  with exact identity $\sum_{\theta_a=+1}\lambda_a^2 - \sum_{\theta_a=-1}\lambda_a^2 = 4^n \sum_{b\in\F_2^{2n}} p_b q_b \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~The Pauli eigenvalues of $\mathcal{D}_\lambda$ are $\lambda_0 = 1$ and $\lambda_a = \lambda$ ($a \neq 0$), with Pauli error rates $p_0 = 4^{-n}(1 + (4^n-1)\lambda)$ and $p_b = 4^{-n}(1 - \lambda)$ ($b \neq 0$), so CP holds iff $-\frac{1}{4^n-1} \le \lambda \le 1$.
+By~\eqref{eq:ppt-rates} and $\sum_a \theta_a (-1)^{[a,b]} = 2^n\theta_b$, the transpose error rates are
+\[
+  q_b \;=\; 4^{-n}\Bigl(1 - \lambda + \lambda\sum_a \theta_a(-1)^{[a,b]}\Bigr) \;=\; 4^{-n}\bigl(1 + \lambda(2^n\theta_b - 1)\bigr).
+\]
+Thus $q_b \ge 0$ for $\theta_b = +1$ requires $\lambda \ge -\frac{1}{2^n - 1}$, while $q_b \ge 0$ for $\theta_b = -1$ requires $\lambda \le \frac{1}{2^n + 1}$.
+Since $4^n - 1 = (2^n - 1)(2^n + 1) \ge 2^n - 1$, intersecting CP with PPT yields exactly~\eqref{eq:dep-interval} (Lean~\texttt{thm11}, Cert.~\texttt{C09}).
+Moreover, the Choi state of $\mathcal{D}_\lambda$ is the $2^n$-dimensional isotropic state, which is separable (i.e.\ $\mathcal{D}_\lambda$ is EB) iff it is PPT~\cite{HorodeckiShorRuskai2003}.
+
+(2)~By convexity of $\STAB_n$ and linearity of $\lambda \mapsto \mathcal{D}_\lambda(\rho)$ (Lean~\texttt{thm14}), it suffices to prove $\mathcal{D}_\lambda(\rho) \in \STAB_n$ at the two endpoints $\lambda_+ = \frac{1}{2^n+1}$ and $\lambda_- = -\frac{1}{4^n-1}$:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \emph{Upper endpoint $\lambda_+ = \frac{1}{2^n+1}$:} For any pure state $\ket{\psi}\bra{\psi}$, $\mathcal{D}_{\lambda_+}(\ketbra{\psi}{\psi}) = \frac{I + \ketbra{\psi}{\psi}}{2^n + 1}$ (cleared arithmetic in Lean~\texttt{thm12}). Because the set of pure $n$-qubit stabilizer states forms a complex projective 2-design~\cite{HeinrichGross2019},
+  \[
+    \frac{1}{|\STAB_n^{\mathrm{pure}}|}\sum_{\ket{s}} \ketbra{s}{s}^{\otimes 2} \;=\; \frac{I + \mathbb{F}}{2^n(2^n + 1)},
+  \]
+  where $\mathbb{F}$ is the swap operator. Taking the partial trace against $\ketbra{\psi}{\psi}$ on the second register gives
+  \[
+    \mathcal{D}_{\lambda_+}(\ketbra{\psi}{\psi}) \;=\; \frac{I + \ketbra{\psi}{\psi}}{2^n + 1} \;=\; \sum_{\ket{s}} \left(\frac{2^n}{|\STAB_n^{\mathrm{pure}}|} |\braket{\psi}{s}|^2\right) \ketbra{s}{s} \;\in\; \STAB_n,
+  \]
+  since the weights $w_s := \frac{2^n}{|\STAB_n^{\mathrm{pure}}|}|\braket{\psi}{s}|^2 \ge 0$ sum to $1$ (Cert.~\texttt{C10}).
+  \item \emph{Lower endpoint $\lambda_- = -\frac{1}{4^n-1}$:} Every density matrix $\rho = 2^{-n}(I + \sum_{a\neq 0} r_a P_a)$ satisfies $\sum_{a\neq 0} r_a^2 = 2^n\Tr(\rho^2) - 1 \le 2^n - 1$. By Cauchy--Schwarz, the Pauli $\ell_1$-norm of $\mathcal{D}_{\lambda_-}(\rho)$ obeys
+  \[
+    \Bigl(\sum_{a\neq 0} |\lambda_- r_a|\Bigr)^2 \;\le\; \lambda_-^2 (4^n - 1) \sum_{a\neq 0} r_a^2 \;\le\; \frac{(4^n-1)(2^n-1)}{(4^n-1)^2} \;=\; \frac{1}{2^n + 1} \;<\; 1
+  \]
+  (Lean~\texttt{thm13}, Cert.~\texttt{C11}). Writing $\sigma_a^\pm := 2^{-n}(I \pm P_a) \in \STAB_n$ (each is a uniform mixture over a $+1$ or $-1$ stabilizer eigenspace of $P_a$), every state with $\sum_{a\neq 0} |c_a| \le 1$ decomposes as $\bigl(1 - \sum_{a\neq 0}|c_a|\bigr)\frac{I}{2^n} + \sum_{a\neq 0}|c_a|\sigma_a^{\operatorname{sgn}(c_a)} \in \STAB_n$.
+\end{itemize}
+
+(3)~By Parseval's identity for the symplectic Fourier transform $\lambda_a = \sum_b p_b (-1)^{[a, b]}$ and $\theta_a\lambda_a = \sum_b q_b (-1)^{[a, b]}$,
+\[
+  \sum_{a\in\F_2^{2n}} \theta_a \lambda_a^2 \;=\; \sum_{b, c} p_b q_c \sum_{a} (-1)^{[a, b+c]} \;=\; 4^n \sum_{b\in\F_2^{2n}} p_b q_b \;\ge\; 0,
+\]
+since $p_b \ge 0$ and $q_b \ge 0$ for every $\mathcal{E} \in \PPT_n$ (Lean~\texttt{thm15}, Cert.~\texttt{C12}).
+\end{proof}
+
+\section{Universal Anticommuting-Triple Outer Polytope and Quantitative Distillation Ceilings}\label{sec:outer-polytope}
+
+On a single qubit, Ruskai's criterion~\cite{Ruskai2003} characterizes $\PPT_1$ via the octahedral inequality $|\lambda_X| + |\lambda_Y| + |\lambda_Z| \le 1$, which immediately forces $\mathcal{B}_1 = \STAB_1$.
+We prove that the exact same octahedral constraint survives on \emph{every} anticommuting Pauli triple for \emph{all} $n \ge 1$, yielding a tractable, tensor-stable outer polytope $\mathcal{O}_n \supseteq \mathcal{B}_n$ that converts Corollary~3 of~\cite{KitzingerEisertKunjwal2026} into explicit, sharp fidelity ceilings.
+
+\begin{theorem}[Anticommuting-Triple Outer Polytope $\mathcal{O}_n \supseteq \mathcal{B}_n$ and Quantitative Ceilings]\label{thm:outer-polytope}
+\leavevmode
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Multi-Qubit Ruskai Inequality} {\normalfont(Lean \texttt{thm16}--\texttt{thm17}, Certs.~\texttt{C13}--\texttt{C14})}\textbf{:} For every $n \ge 1$, every $a, b \in \F_2^{2n}$, $\theta_{a+b} = \theta_a \theta_b (-1)^{[a, b]}$. Consequently, every anticommuting Pauli triple $(a, b, c = a+b)$ with $[a, b] = 1$ satisfies $\theta_a \theta_b \theta_c = -1$, and every $\mathcal{E} \in \PPT_n$ obeys all eight sign inequalities $1 \pm \lambda_a \pm \lambda_b \pm \lambda_c \ge 0$, i.e.,
+  \begin{equation}\label{eq:multi-ruskai}
+    |\lambda_a(\mathcal{E})| + |\lambda_b(\mathcal{E})| + |\lambda_c(\mathcal{E})| \;\le\; 1.
+  \end{equation}
+  \item \textbf{Tensor-Stable Outer Polytope $\mathcal{O}_n \supseteq \mathcal{B}_n$} {\normalfont(Lean \texttt{thm18}, Cert.~\texttt{C13})}\textbf{:} Define the polytope
+  \begin{equation}\label{eq:On-def}
+    \mathcal{O}_n \;:=\; \Bigl\{\rho \in \mathcal{D}_n : |\Tr(P_a\rho)| + |\Tr(P_b\rho)| + |\Tr(P_c\rho)| \le 1 \;\; \forall\, [a, b]=1,\; c = a+b\Bigr\},
+  \end{equation}
+  defined by exactly $T(n) = \frac{(4^n-1)4^n}{12}$ unordered anticommuting triples ($T(1)=1$, $T(2)=20$, $T(3)=336$). Then $\STAB_n \subseteq \mathcal{B}_n \subseteq \mathcal{O}_n$ for all $n \ge 1$, $\mathcal{O}_1 = \STAB_1$, and $\mathcal{O}_n$ is closed under tensor products ($\rho \in \mathcal{O}_n,\, \sigma \in \mathcal{O}_m \implies \rho\otimes\sigma \in \mathcal{O}_{n+m}$), Clifford unitaries, appending $\ket{0}$, and partial traces.
+  \item \textbf{Exact CHSH Bound \& Quantitative Distillation Ceilings} {\normalfont(Lean \texttt{thm19}--\texttt{thm20}, Certs.~\texttt{C15}--\texttt{C16})}\textbf{:}
+  \begin{itemize}[leftmargin=*,nosep]
+    \item For every $n \ge 2$ and every $\tau \in \mathcal{B}_n \subseteq \mathcal{O}_n$, the two-qubit CHSH operator $B_{\mathrm{CHSH}} := XX + XZ + ZX - ZZ$ (embedded on any pair of qubits) satisfies $\Tr(B_{\mathrm{CHSH}}\tau) \le 2 - 2|\Tr(IY\,\tau)| \le 2 < 2\sqrt{2}$.
+    \item For the two-qubit CHSH-optimal magic state $\ketbra{\Psi_+}{\Psi_+} := \frac{1}{4}(I + YY + \frac{1}{\sqrt{2}}B_{\mathrm{CHSH}})$,
+    \begin{equation}\label{eq:chsh-ceiling}
+      \max_{\tau\in\mathcal{B}_2}\bra{\Psi_+}\tau\ket{\Psi_+} \;=\; \max_{\tau\in\mathcal{O}_2}\bra{\Psi_+}\tau\ket{\Psi_+} \;=\; \frac{1}{2} + \frac{1}{2\sqrt{2}} \;\approx\; 0.85355 \;<\; 1,
+    \end{equation}
+    attained by the Bell stabilizer state $\ket{\Psi^+} = \frac{\ket{01}+\ket{10}}{\sqrt{2}} \in \STAB_2$.
+    \item Under any stabilizer distillation protocol from arbitrarily many copies of states in $\mathcal{B}_n$ to a single-qubit output $\tau \in \mathcal{B}_1 = \mathcal{O}_1 = \STAB_1$,
+    \begin{equation}\label{eq:single-qubit-ceilings}
+      \bra{T}\tau\ket{T} \;\le\; \frac{1}{2}\!\left(1 + \frac{1}{\sqrt{3}}\right) \approx 0.78868, \qquad
+      \bra{H}\tau\ket{H} \;\le\; \frac{1}{2}\!\left(1 + \frac{1}{\sqrt{2}}\right) \approx 0.85355.
+    \end{equation}
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~On each qubit $j$, the bitwise identity $(x_{a,j} \oplus x_{b,j})(z_{a,j} \oplus z_{b,j}) \equiv x_{a,j}z_{a,j} + x_{b,j}z_{b,j} + x_{a,j}z_{b,j} + z_{a,j}x_{b,j} \pmod 2$ (Lean~\texttt{thm16}) sums over $j = 1, \dots, n$ to $\#Y(a+b) \equiv \#Y(a) + \#Y(b) + [a, b] \pmod 2$, proving $\theta_{a+b} = \theta_a\theta_b(-1)^{[a, b]}$.
+When $[a, b] = 1$ and $c = a + b$, $\theta_a\theta_b\theta_c = -1$; permuting labels if needed, either $(\theta_a, \theta_b, \theta_c) = (1, 1, -1)$ or $(-1, -1, -1)$.
+Let $K := \{d \in \F_2^{2n} : [a, d] = [b, d] = 0\} = \{a, b\}^\perp$, which has index $4$ in $\F_2^{2n}$.
+Denote the four coset probability sums $P_{\alpha\beta} := \sum_{[a,d]=\alpha,\, [b,d]=\beta} p_d \ge 0$ and $Q_{\alpha\beta} := \sum_{[a,d]=\alpha,\, [b,d]=\beta} q_d \ge 0$ ($\alpha, \beta \in \{0, 1\}$).
+Because $[c, d] = [a, d] \oplus [b, d]$, inverting the 4-point Walsh--Hadamard transform on the cosets gives
+\begin{align*}
+  4P_{00} &= 1 + \lambda_a + \lambda_b + \lambda_c, & 4P_{01} &= 1 + \lambda_a - \lambda_b - \lambda_c,\\
+  4P_{10} &= 1 - \lambda_a + \lambda_b - \lambda_c, & 4P_{11} &= 1 - \lambda_a - \lambda_b + \lambda_c,
+\end{align*}
+while $Q_{\alpha\beta} \ge 0$ gives the exact same four expressions with $(\lambda_a, \lambda_b, \lambda_c)$ replaced by $(\theta_a\lambda_a, \theta_b\lambda_b, \theta_c\lambda_c)$.
+Because $\theta_a\theta_b\theta_c = -1$, the sign pattern $(\theta_a, \theta_b, \theta_c)$ flips an odd number of signs, so the four $Q_{\alpha\beta} \ge 0$ inequalities produce the \emph{complementary} four odd-minus-sign combinations $1 + \lambda_a + \lambda_b - \lambda_c, \dots, 1 - \lambda_a - \lambda_b - \lambda_c \ge 0$ (Lean~\texttt{thm17}).
+Together, all eight sign combinations $1 \pm \lambda_a \pm \lambda_b \pm \lambda_c \ge 0$ hold, proving~\eqref{eq:multi-ruskai}.
+
+(2)~For any $\rho \in \mathcal{D}_n$ and $\mathcal{E} \in \PPT_n$, $|\Tr(P_a \mathcal{E}(\rho))| = |\lambda_a(\mathcal{E}) \Tr(P_a\rho)| \le |\lambda_a(\mathcal{E})|$ since $|\Tr(P_a\rho)| \le 1$, so~\eqref{eq:multi-ruskai} yields $\mathcal{E}(\rho) \in \mathcal{O}_n$; by convexity, $\mathcal{B}_n \subseteq \mathcal{O}_n$.
+Counting ordered anticommuting pairs $(a, b)$ gives $(4^n-1)\cdot 2^{2n-1}$; each unordered triple $\{a, b, a+b\}$ arises $6$ times, yielding $T(n) = \frac{(4^n-1)4^n}{12}$ (always an integer since $3 \mid (4^n-1)$ and $4 \mid 4^n$; Lean~\texttt{thm18}).
+Clifford unitaries preserve the symplectic form, hence permute anticommuting triples; partial trace restricts to triples supported on the kept qubits; and for tensor products $\rho \otimes \sigma \in \mathcal{O}_n \otimes \mathcal{O}_m$, any anticommuting pair $(a_1 \oplus a_2, b_1 \oplus b_2)$ satisfies $[a_1, b_1] \oplus [a_2, b_2] = 1$, so at least one factor anticommutes (say $[a_1, b_1] = 1$).
+Since $|\Tr(P_{x}\sigma)| \le 1$ for all $x$, Lean~\texttt{thm18} gives
+\[
+  \sum_{x \in \{a, b, c\}} |\Tr(P_{x_1}\rho)\Tr(P_{x_2}\sigma)| \;\le\; |\Tr(P_{a_1}\rho)| + |\Tr(P_{b_1}\rho)| + |\Tr(P_{c_1}\rho)| \;\le\; 1,
+\]
+proving $\rho \otimes \sigma \in \mathcal{O}_{n+m}$ (and appending $\ket{0} \in \STAB_1 = \mathcal{O}_1$ follows immediately).
+
+(3)~Observe that $(XX, XZ, IY)$ and $(ZX, ZZ, IY)$ are both anticommuting triples on any pair of qubits (Cert.~\texttt{C15}).
+For any $\tau \in \mathcal{O}_n$, $|\Tr(XX\tau)| + |\Tr(XZ\tau)| + |\Tr(IY\tau)| \le 1$ and $|\Tr(ZX\tau)| + |\Tr(ZZ\tau)| + |\Tr(IY\tau)| \le 1$, so summing yields $\Tr(B_{\mathrm{CHSH}}\tau) \le 2 - 2|\Tr(IY\tau)| \le 2$ (Lean~\texttt{thm19}).
+On $\ketbra{\Psi_+}{\Psi_+} = \frac{1}{4}(I + YY + \frac{1}{\sqrt{2}}B_{\mathrm{CHSH}})$, since $\Tr(YY\tau) \le 1$ and $\Tr(B_{\mathrm{CHSH}}\tau) \le 2$, we obtain $\bra{\Psi_+}\tau\ket{\Psi_+} \le \frac{1}{4}(1 + 1 + \sqrt{2}) = \frac{1}{2} + \frac{1}{2\sqrt{2}}$ (Lean~\texttt{thm20}), saturated by $\ket{\Psi^+} \in \STAB_2$ ($\Tr(YY\ketbra{\Psi^+}{\Psi^+}) = 1$, $\Tr(XX\ketbra{\Psi^+}{\Psi^+}) = 1$, $\Tr(ZZ\ketbra{\Psi^+}{\Psi^+}) = -1$, $\Tr(XZ\ketbra{\Psi^+}{\Psi^+}) = \Tr(ZX\ketbra{\Psi^+}{\Psi^+}) = 0$).
+Finally, since $\mathcal{B}_n$ is closed under stabilizer operations (Theorem~2 of~\cite{KitzingerEisertKunjwal2026}), any single-qubit distilled output lies in $\mathcal{B}_1 = \mathcal{O}_1 = \STAB_1$, where $|x| + |y| + |z| \le 1$ immediately implies~\eqref{eq:single-qubit-ceilings} for $\ketbra{T}{T} = \frac{1}{2}(I + \frac{X+Y+Z}{\sqrt{3}})$ and $\ketbra{H}{H} = \frac{1}{2}(I + \frac{X+Z}{\sqrt{2}})$ (Lean~\texttt{thm20}, Cert.~\texttt{C16}).
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_outer_polytope_and_distillation_ceilings.png}
+  \caption{(a)~Exact count $T(n) = \frac{(4^n-1)4^n}{12}$ of anticommuting Pauli triples defining the tensor-stable outer polytope $\mathcal{O}_n \supseteq \mathcal{B}_n$ (Theorem~\ref{thm:outer-polytope}). (b)~Explicit quantitative distillation fidelity ceilings and unreachable gaps for $\ket{T}$, $\ket{H}$, and the two-qubit CHSH magic state $\ket{\Psi_+}$.}
+  \label{fig:outer-ceilings}
+\end{figure}
+
+\section{Formal Verification Architecture and Reproducibility}\label{sec:verification}
+
+All algebraic, combinatorial, symplectic, rational-trace, and linear-inequality kernels are independently verified across three complementary layers (while complex projective 2-design identities and Hilbert-space Kraus / stabilizer-state expansions are proved in full in Sections~\ref{sec:flag-dyadic}--\ref{sec:outer-polytope}):
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Constructive Lean~4.36.0 Formalization:} 20 theorems (\texttt{thm01}--\texttt{thm20}) in \texttt{lean/\allowbreak BoundMagicBarriers.lean} compiling cleanly under \texttt{lean -DwarningAsError=true} with zero external imports, zero \texttt{sorry}, zero \texttt{grind}, zero \texttt{Classical.choice}, and zero warnings.
+  \item \textbf{AST-Audited Zero-Float Python Verifier:} Pure standard-library code (\texttt{int}, \texttt{Fraction}) in \texttt{verification/\allowbreak verify\_bound\_magic.py} self-auditing its AST (0 float violations) and emitting 16 canonical SHA-256 certificates (\texttt{C01}--\texttt{C16}) across four verification modes, with manifest SHA-256 {\footnotesize\texttt{31dd939c333892dd}\allowbreak\texttt{448386f33fbbb428}\allowbreak\texttt{0a48a1d9c62bd7d1}\allowbreak\texttt{abad860b7d605a02}}.
+  \item \textbf{Adversarial Test Suite:} 56 pytest checks in \texttt{tests/\allowbreak test\_adversarial.py} covering positive verification and adversarial boundary counterexamples across all four theorems.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

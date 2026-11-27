@@ -1,0 +1,92 @@
+{
+  "ast_audit": {
+    "ast_nodes": 6667,
+    "file": "verify_bound_magic.py",
+    "violations": 0
+  },
+  "certificate_count": 16,
+  "certificates": [
+    {
+      "mode": "FLAG_AND_DYADIC_WITNESS",
+      "name": "C01_flag_channel_exact_spectrum_and_cardinality",
+      "sha256": "f6bee13933f56f2d489151d6446612b48f0460c898dfad5970b8446a9ff8448e"
+    },
+    {
+      "mode": "FLAG_AND_DYADIC_WITNESS",
+      "name": "C02_integer_pauli_witness_W_tilde_3",
+      "sha256": "26684a7856281ca6566f06ec5c9db0e409ef9b1144325d9d146f6b69861b3a4d"
+    },
+    {
+      "mode": "FLAG_AND_DYADIC_WITNESS",
+      "name": "C03_dyadic_rational_bound_magic_witness_family",
+      "sha256": "3f174c83e3781eaca61434e23465ad961b1c0917de06f1c882bddee12269a87d"
+    },
+    {
+      "mode": "FLAG_AND_DYADIC_WITNESS",
+      "name": "C04_odd_even_alpha_max_gauss_sum_certificate",
+      "sha256": "d16fd662adaaf63a6a920c6f1b312f21dc13b7b9ee76a064acf04fb676c25b68"
+    },
+    {
+      "mode": "EVEN_N_BOUND_MAGIC",
+      "name": "C05_two_orbit_G_n_exact_spectrum_n3_n4",
+      "sha256": "f1857ddd4503e0d4acd7d5aed711bf0046f74b16ff41777c2026ff21f881fdc5"
+    },
+    {
+      "mode": "EVEN_N_BOUND_MAGIC",
+      "name": "C06_exact_n4_bound_magic_kernel_and_1uniformity",
+      "sha256": "b0e531643e53c15cbe329272a140ecbe8dfd8a4e9db7469ba8dc7658d4ba2b2d"
+    },
+    {
+      "mode": "EVEN_N_BOUND_MAGIC",
+      "name": "C07_even_n_analytic_family_n4_to_n16",
+      "sha256": "57a8acd765a5e0151d062bc82e97d41e41f06dbc502b68d137f481a0934d2920"
+    },
+    {
+      "mode": "EVEN_N_BOUND_MAGIC",
+      "name": "C08_G4_kills_shared_stabilizer_P0",
+      "sha256": "a753d5b89bb78f5aad988c0997312bfb9221743976f54d5d92fd79c94ec29441"
+    },
+    {
+      "mode": "DEPOLARIZING_AND_PARSEVAL",
+      "name": "C09_depolarizing_ppt_exact_thresholds_n1_to_6",
+      "sha256": "57d52afda4c9c8b91c7b2e16ee13c2592f3b46ad6f1bab4c0039456fd129adc3"
+    },
+    {
+      "mode": "DEPOLARIZING_AND_PARSEVAL",
+      "name": "C10_stabilizer_2design_magic_breaking_endpoint",
+      "sha256": "565f029b793037a4b987293a735508db3c508ca684412792d008771f22d3ddd9"
+    },
+    {
+      "mode": "DEPOLARIZING_AND_PARSEVAL",
+      "name": "C11_negative_depolarizing_l1_simplex_certificate",
+      "sha256": "5a22327aef4d4b6c0c45de5d8b7587163649dafafddfa2f6949f65bceb689e9b"
+    },
+    {
+      "mode": "DEPOLARIZING_AND_PARSEVAL",
+      "name": "C12_ppt_parseval_spectral_inequality",
+      "sha256": "28c6df55314f2a5fa5a85b1244de8c8d9f632766c490a6fe959d613c7c007cbd"
+    },
+    {
+      "mode": "OUTER_POLYTOPE_AND_CEILINGS",
+      "name": "C13_symplectic_theta_law_and_triple_counts",
+      "sha256": "f00b4377958ca56e49fd0711758965d710500c1c911e741d02930a7a48aa7bd1"
+    },
+    {
+      "mode": "OUTER_POLYTOPE_AND_CEILINGS",
+      "name": "C14_ruskai_triple_bound_exhaustive_verification",
+      "sha256": "cf71ec900e54d46dd2b18e9c0a142fe7f6fad8fa67a030f94db8f15c9f70de94"
+    },
+    {
+      "mode": "OUTER_POLYTOPE_AND_CEILINGS",
+      "name": "C15_chsh_dual_certificate_on_outer_polytope",
+      "sha256": "1dbe093d348fdd292a0f71c0ab7b9f9532e1c5fd0515840dd0a3015b44b1f20a"
+    },
+    {
+      "mode": "OUTER_POLYTOPE_AND_CEILINGS",
+      "name": "C16_quantitative_distillation_fidelity_ceilings",
+      "sha256": "ec3502476ae62b4eb35e6c35343b3a4e6c1e3d731bad64c14df090729f2bd46a"
+    }
+  ],
+  "manifest_sha256": "31dd939c333892dd448386f33fbbb4280a48a1d9c62bd7d1abad860b7d605a02",
+  "paper": "Paper 143 - Sharp Flag-Channel Spectra, Dyadic Rational Witnesses, Analytic Even-n Bound Magic, Depolarizing Magic-Breaking, and the Anticommuting-Triple Outer Polytope"
+}

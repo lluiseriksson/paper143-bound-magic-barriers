@@ -1,0 +1,24 @@
+{
+  "mode": "OUTER_POLYTOPE_AND_CEILINGS",
+  "name": "C14_ruskai_triple_bound_exhaustive_verification",
+  "payload": {
+    "rows": [
+      {
+        "channel": "F_2",
+        "max_triple_l1": "1",
+        "ordered_pairs_checked": 60
+      },
+      {
+        "channel": "F_3",
+        "max_triple_l1": "2/3",
+        "ordered_pairs_checked": 1008
+      },
+      {
+        "channel": "G_3",
+        "max_triple_l1": "3/4",
+        "ordered_pairs_checked": 1008
+      }
+    ]
+  },
+  "sha256": "cf71ec900e54d46dd2b18e9c0a142fe7f6fad8fa67a030f94db8f15c9f70de94"
+}

@@ -1,0 +1,45 @@
+{
+  "mode": "DEPOLARIZING_AND_PARSEVAL",
+  "name": "C09_depolarizing_ppt_exact_thresholds_n1_to_6",
+  "payload": {
+    "rows": [
+      {
+        "l1_bound_at_min_squared": "1/3",
+        "lambda_max": "1/3",
+        "lambda_min": "-1/3",
+        "n": 1
+      },
+      {
+        "l1_bound_at_min_squared": "1/5",
+        "lambda_max": "1/5",
+        "lambda_min": "-1/15",
+        "n": 2
+      },
+      {
+        "l1_bound_at_min_squared": "1/9",
+        "lambda_max": "1/9",
+        "lambda_min": "-1/63",
+        "n": 3
+      },
+      {
+        "l1_bound_at_min_squared": "1/17",
+        "lambda_max": "1/17",
+        "lambda_min": "-1/255",
+        "n": 4
+      },
+      {
+        "l1_bound_at_min_squared": "1/33",
+        "lambda_max": "1/33",
+        "lambda_min": "-1/1023",
+        "n": 5
+      },
+      {
+        "l1_bound_at_min_squared": "1/65",
+        "lambda_max": "1/65",
+        "lambda_min": "-1/4095",
+        "n": 6
+      }
+    ]
+  },
+  "sha256": "57d52afda4c9c8b91c7b2e16ee13c2592f3b46ad6f1bab4c0039456fd129adc3"
+}

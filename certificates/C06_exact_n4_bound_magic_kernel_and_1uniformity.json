@@ -1,0 +1,18 @@
+{
+  "mode": "EVEN_N_BOUND_MAGIC",
+  "name": "C06_exact_n4_bound_magic_kernel_and_1uniformity",
+  "payload": {
+    "all_12_weight1_paulis_vanish": true,
+    "exact_kernel_orthogonality": true,
+    "n": 4,
+    "unnormalized_overlap_phi_minus": [
+      "0",
+      "0"
+    ],
+    "unnormalized_overlap_phi_plus": [
+      "1/2",
+      "1/8"
+    ]
+  },
+  "sha256": "b0e531643e53c15cbe329272a140ecbe8dfd8a4e9db7469ba8dc7658d4ba2b2d"
+}

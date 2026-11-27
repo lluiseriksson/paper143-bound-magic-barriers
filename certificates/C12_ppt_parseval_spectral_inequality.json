@@ -1,0 +1,33 @@
+{
+  "mode": "DEPOLARIZING_AND_PARSEVAL",
+  "name": "C12_ppt_parseval_spectral_inequality",
+  "payload": {
+    "rows": [
+      {
+        "channel": "F_2",
+        "even_sq": "4",
+        "odd_sq": "0",
+        "sum_pq": "1/4"
+      },
+      {
+        "channel": "F_3",
+        "even_sq": "10/3",
+        "odd_sq": "0",
+        "sum_pq": "5/96"
+      },
+      {
+        "channel": "G_3",
+        "even_sq": "7/2",
+        "odd_sq": "0",
+        "sum_pq": "7/128"
+      },
+      {
+        "channel": "G_4",
+        "even_sq": "19/6",
+        "odd_sq": "0",
+        "sum_pq": "19/1536"
+      }
+    ]
+  },
+  "sha256": "28c6df55314f2a5fa5a85b1244de8c8d9f632766c490a6fe959d613c7c007cbd"
+}

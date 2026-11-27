@@ -1,0 +1,17 @@
+{
+  "mode": "FLAG_AND_DYADIC_WITNESS",
+  "name": "C04_odd_even_alpha_max_gauss_sum_certificate",
+  "payload": {
+    "rows": [
+      {
+        "exact_alpha_max_squared": "9/8",
+        "parity": "odd_n"
+      },
+      {
+        "exact_alpha_max_squared": "1",
+        "parity": "even_n"
+      }
+    ]
+  },
+  "sha256": "d16fd662adaaf63a6a920c6f1b312f21dc13b7b9ee76a064acf04fb676c25b68"
+}

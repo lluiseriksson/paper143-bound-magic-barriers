@@ -1,0 +1,13 @@
+{
+  "mode": "EVEN_N_BOUND_MAGIC",
+  "name": "C08_G4_kills_shared_stabilizer_P0",
+  "payload": {
+    "P0": "IIZZ",
+    "X3_exp_on_phi_plus_zero": true,
+    "X3_in_P_minus": true,
+    "X4_exp_on_phi_plus_zero": true,
+    "X4_in_P_minus": true,
+    "lambda_P0": "0"
+  },
+  "sha256": "a753d5b89bb78f5aad988c0997312bfb9221743976f54d5d92fd79c94ec29441"
+}
