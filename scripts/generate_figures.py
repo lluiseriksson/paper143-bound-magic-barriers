@@ -94,7 +94,7 @@ def make_fig2() -> None:
     ax1.semilogy(ns, lam_minus, "s--", color="#117a65", lw=2.0, ms=5.5,
                  label=r"$\lambda_- = 2^{-(n-1)}$ on $\mathcal{P}^-$")
     ax1.semilogy(ns, ov_lb, "^:", color="#8e44ad", lw=2.0, ms=6,
-                 label=r"Kernel gap $\langle\phi_+|\rho_B^{\mathrm{even}}(n)|\phi_+\rangle \geq 2^{-n}$")
+                 label=r"Kernel gap $\langle\phi_+^{\mathrm{even}}|\rho_B^{\mathrm{even}}(n)|\phi_+^{\mathrm{even}}\rangle \geq 2^{-n}$")
     ax1.set_xlabel("Even qubit number $n$")
     ax1.set_ylabel("Eigenvalue / overlap scale (log scale)")
     ax1.set_title(r"(a) Two-Orbit $\mathrm{PPT}_n$ Channel $\mathcal{G}_n$ Spectrum (Even $n \geq 4$)")
@@ -139,7 +139,7 @@ def make_fig3() -> None:
                      ha="center", fontsize=8.8, color="#1b4f72", fontweight="bold")
     ax1.set_xlabel("Number of qubits $n$")
     ax1.set_ylabel("Anticommuting triples $T(n)$ (log scale)")
-    ax1.set_title(r"(a) Octahedral Triple Count of Outer Polytope $\mathcal{O}_n \supseteq \mathcal{B}_n$")
+    ax1.set_title(r"(a) Octahedral Triple Count of Outer Spectrahedron $\mathcal{O}_n \supseteq \mathcal{B}_n$")
     ax1.set_xticks(ns)
     ax1.set_ylim(0.5, 5e8)
     ax1.grid(True, which="both", ls=":", alpha=0.45)
